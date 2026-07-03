@@ -1,5 +1,5 @@
-use gitbucket::bucket::{MemoryBucket, WormSeal, Author, FileEntry};
-use gitbucket::seal;
+use snapkitty_gitbucket::bucket::{MemoryBucket, WormSeal, Author, FileEntry};
+use snapkitty_gitbucket::seal;
 
 fn make_test_bucket() -> MemoryBucket {
     MemoryBucket {

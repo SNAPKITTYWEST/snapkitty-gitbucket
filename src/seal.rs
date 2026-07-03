@@ -1,5 +1,5 @@
 use anyhow::Result;
-use ed25519_dalek::{SigningKey, VerifyingKey};
+use ed25519_dalek::{Signer, SigningKey, Verifier, VerifyingKey};
 use sha2::{Digest, Sha256};
 use std::fs;
 use std::path::Path;
@@ -32,7 +32,9 @@ pub fn verify_bucket(bucket: &MemoryBucket, verifying_key: &VerifyingKey) -> Res
     let payload_hash = Sha256::digest(payload.as_bytes());
 
     let sig_bytes = hex::decode(&bucket.worm_seal.signature)?;
-    let signature = ed25519_dalek::Signature::from_bytes(&sig_bytes);
+    let mut sig_array = [0u8; 64];
+    sig_array.copy_from_slice(&sig_bytes);
+    let signature = ed25519_dalek::Signature::from_bytes(&sig_array);
 
     match verifying_key.verify(&payload_hash, &signature) {
         Ok(()) => Ok(true),
@@ -69,5 +71,5 @@ pub fn verify_all(buckets_dir: &str) -> Result<Vec<Result<()>>> {
         }
     }
 
-    results
+    Ok(results)
 }

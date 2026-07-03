@@ -29,6 +29,6 @@ walkdir = "2"
 tempfile = "3"
 proptest = "1"
 
-[lints]
+[lints.clippy]
 unwrap_used = "deny"
 panic = "deny"

@@ -1,5 +1,5 @@
-use gitbucket::bucket::{MemoryBucket, WormSeal, Author, FileEntry};
-use gitbucket::schema;
+use snapkitty_gitbucket::bucket::{MemoryBucket, WormSeal, Author, FileEntry};
+use snapkitty_gitbucket::schema;
 
 fn make_valid_bucket() -> MemoryBucket {
     MemoryBucket {
