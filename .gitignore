@@ -4,3 +4,12 @@
 *~
 .DS_Store
 Thumbs.db
+
+# Rust build artifacts
+target/
+external/target/
+*.exe
+*.pdb
+*.dll
+*.exp
+*.lib
